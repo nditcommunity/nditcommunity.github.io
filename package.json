@@ -32,11 +32,11 @@
     "test:production": "node tools/smoke-production.js"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.7",
-    "@axe-core/playwright": "^4.14.0",
-    "@playwright/test": "^1.64.1",
-    "@shopify/prettier-plugin-liquid": "^1.11.3",
-    "prettier": "^3.9.10"
+    "@11ty/eleventy": "^3.1.8",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@shopify/prettier-plugin-liquid": "^1.11.6",
+    "prettier": "^3.10.1"
   },
   "overrides": {
     "@11ty/recursive-copy": "^5.2.0",
