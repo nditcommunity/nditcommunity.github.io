@@ -22,6 +22,9 @@
       {% elsif item.url contains 'amazon.com' %}
         {% assign source_label = 'by Mark Foudy & Charlotte Foudy' %}
         {% assign source_logo = '/assets/logos/amazon.ico' %}
+      {% elsif source == 'www.neurodiversion.org' or source == 'neurodiversion.org' %}
+        {% assign source_label = 'NeuroDiversion' %}
+        {% assign source_logo = '/assets/logos/neurodiversion.png' %}
       {% elsif item.url contains 'autistic-techie.com' %}
         {% assign source_label = 'Autistic Techie' %}
         {% assign source_logo = '/assets/logos/autistic-techie.png' %}
