@@ -22,12 +22,15 @@
       {% elsif item.url contains 'amazon.com' %}
         {% assign source_label = 'by Mark Foudy & Charlotte Foudy' %}
         {% assign source_logo = '/assets/logos/amazon.ico' %}
+      {% elsif source == 'www.neurodiversion.org' or source == 'neurodiversion.org' %}
+        {% assign source_label = 'NeuroDiversion' %}
+        {% assign source_logo = '/assets/logos/neurodiversion.png' %}
       {% elsif item.url contains 'autistic-techie.com' %}
         {% assign source_label = 'Autistic Techie' %}
         {% assign source_logo = '/assets/logos/autistic-techie.png' %}
       {% elsif item.url contains 'ndhack.org' %}
         {% assign source_label = 'Neurodiverse Hackers' %}
-        {% assign source_logo = '/assets/logos/neurodiverse-hackers.webp' %}
+        {% assign source_logo = '/assets/logos/neurodiverse-hackers.png' %}
       {% elsif item.url contains 'cms.illinois.gov' %}
         {% assign source_label = 'Illinois CMS' %}
         {% assign source_logo = '/assets/logos/illinois-cms.png' %}
