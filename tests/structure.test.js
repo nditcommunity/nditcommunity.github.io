@@ -401,9 +401,17 @@ test('approved Resources descriptions stay exact', () => {
     'An autistic-led podcast hosted by tech lead Shea Belsky about workplace self-advocacy and neurodivergent careers.',
   );
   assert.equal(resources[0].groups[0].title, 'Learning');
+  assert.equal(
+    descriptions.get('The Neurodivergent Glossary'),
+    'A searchable glossary from NeuroDiversion covering terms like masking, stimming, and autistic burnout, grounded in lived experience.',
+  );
+  assert.equal(
+    resources[0].groups[0].items.find((item) => item.title === 'The Neurodivergent Glossary').url,
+    'https://www.neurodiversion.org/glossary',
+  );
   assert.deepEqual(
     resources[0].groups[0].items.map((item) => item.title),
-    ['Autistic Techie', 'Unleash Your ADHD'],
+    ['Autistic Techie', 'The Neurodivergent Glossary', 'Unleash Your ADHD'],
   );
   assert.deepEqual(
     resources[1].groups[0].items.map((item) => item.title),
