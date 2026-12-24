@@ -106,11 +106,33 @@ test('new-tab links protect the opener and do not contain tracking parameters', 
 
     for (const link of links) {
       if (/target=['"]_blank['"]/.test(link)) {
-        assert.match(link, /rel=['"][^'"]*noreferrer[^'"]*['"]/, `${file} has an unsafe new-tab link`);
+        assert.match(
+          link,
+          /rel=['"][^'"]*noopener[^'"]*noreferrer[^'"]*['"]/,
+          `${file} has an unsafe new-tab link`,
+        );
       }
     }
 
     assert.doesNotMatch(contents, /[?&](utm_[^=]+|fbclid|gclid)=/i, `${file} contains tracking data`);
+  }
+});
+
+test('rendered external links use HTTPS and safe new-tab settings', () => {
+  for (const file of walk(path.join(projectRoot, '_site')).filter((file) => file.endsWith('.html'))) {
+    for (const tag of fs.readFileSync(file, 'utf8').match(/<a\b[^>]*>/g) ?? []) {
+      const href = tag.match(/\bhref=['"]([^'"]+)['"]/)?.[1];
+      if (!href) continue;
+      assert.doesNotMatch(href, /^(?:javascript|data|vbscript):/i, file);
+      if (/^(?:https?:)?\/\//i.test(href)) {
+        assert.match(href, /^https:\/\//i, file);
+        assert.match(tag, /\btarget=['"]_blank['"]/, file);
+        assert.match(tag, /\brel=['"][^'"]*noopener[^'"]*noreferrer[^'"]*['"]/, file);
+        assert.doesNotMatch(href, /[?&](utm_[^=]+|fbclid|gclid)=/i, file);
+      } else if (href.startsWith('/') || href.startsWith('#')) {
+        assert.doesNotMatch(tag, /\btarget=['"]_blank['"]/, file);
+      }
+    }
   }
 });
 
@@ -163,6 +185,28 @@ test('pages have unique titles, descriptions, and one primary heading', () => {
   }
 });
 
+test('browser tab titles preserve title case and acronyms across all pages', () => {
+  const titles = {
+    'index.html': 'Neurodiversity in Tech',
+    '404.html': 'Page Not Found | Neurodiversity in Tech',
+    'about/index.html': 'About | Neurodiversity in Tech',
+    'contact/index.html': 'Contact | Neurodiversity in Tech',
+    'events/index.html': 'Events | Neurodiversity in Tech',
+    'event-guide/index.html': 'Event Guide | Neurodiversity in Tech',
+    'code-of-conduct/index.html': 'Code of Conduct | Neurodiversity in Tech',
+    'library/index.html': 'Library | Neurodiversity in Tech',
+    'library/interviewing/index.html': 'ND Job Hunt Playbook: Interviewing | Neurodiversity in Tech',
+    'library/inclusive-work-culture/index.html': 'Inclusive Work Culture | Neurodiversity in Tech',
+    'library/inclusive-hiring/index.html': 'Inclusive Hiring in Tech | Neurodiversity in Tech',
+    'resources/index.html': 'External Resources | Neurodiversity in Tech',
+    'media/index.html': 'Media | Neurodiversity in Tech',
+  };
+  for (const [file, title] of Object.entries(titles)) {
+    const html = read(`_site/${file}`);
+    assert.equal(html.match(/<title>([\s\S]*?)<\/title>/)?.[1].trim(), title, file);
+  }
+});
+
 test('Contact and Library show the approved page headings', () => {
   assert.match(read('_site/contact/index.html'), /<h1>Contact Us<\/h1>/);
   assert.match(read('_site/library/index.html'), /<h1>Our Library<\/h1>/);
@@ -184,6 +228,10 @@ test('resource, media, and library data contain complete, tracking-free HTTPS li
       } else {
         assert.equal(typeof item.description, 'string');
         assert.ok(item.description.trim(), `${item.title} has an empty description`);
+      }
+      if (item.coming_soon) {
+        assert.equal(item.url, undefined, 'Coming soon cards must have no live link');
+        continue;
       }
       assert.match(item.url, /^https:\/\//, `${item.title} must use HTTPS`);
       assert.doesNotMatch(item.url, /[?&](utm_[^=]+|fbclid|gclid)=/i, `${item.title} contains tracking data`);
@@ -279,28 +327,17 @@ test('section jump navigation links target every page section and remain accessi
   }
 
   const styles = read('src/styles/pages.css');
-  assert.match(styles, /\.resource-jump-nav\s*\{[^}]*flex-wrap:\s*wrap/s);
+  assert.match(styles, /\.resource-jump-nav\s*\{[^}]*display:\s*flex;[^}]*flex-wrap:\s*wrap/s);
   assert.match(styles, /\.resource-section\s*\{[^}]*scroll-margin-top:\s*2rem/s);
 });
 
-test('page navigation transitions match the shared header and respect reduced motion', () => {
+test('page navigation is immediate and preserves ordinary links', () => {
   const foundation = read('src/styles/foundation.css');
   const layout = read('src/styles/layout.css');
   const header = read('src/_includes/header.liquid');
 
-  assert.match(foundation, /@view-transition\s*\{\s*navigation:\s*auto;/);
-  assert.match(layout, /\.site-header\s*\{[^}]*view-transition-name:\s*site-header;/s);
-  assert.match(layout, /::view-transition-group\(site-header\)\s*\{[^}]*animation:\s*none;/s);
-  assert.match(layout, /::view-transition-old\(site-header\)\s*\{[^}]*display:\s*none;/s);
-  assert.match(layout, /::view-transition-new\(site-header\)\s*\{[^}]*animation:\s*none;/s);
-  assert.match(
-    foundation,
-    /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*@view-transition\s*\{\s*navigation:\s*none;/s,
-  );
-  assert.match(
-    foundation,
-    /@media\s*\(prefers-reduced-motion:\s*reduce\)[\s\S]*?::view-transition-new\(\*\)[\s\S]*?animation:\s*none\s*!important;/,
-  );
+  assert.doesNotMatch(foundation, /@view-transition|::view-transition/);
+  assert.doesNotMatch(layout, /view-transition/);
   assert.match(header, /<a[\s\S]*?href='\/about'/);
   assert.doesNotMatch(header, /onclick\s*=/i);
 });
@@ -346,7 +383,7 @@ test('About includes the three approved member quotes with role-only attribution
     ],
   ];
 
-  assert.match(about, /<h2 id="member-quotes-heading">What members value<\/h2>/);
+  assert.match(about, /<h2 id="member-quotes-heading">What Our Members Say<\/h2>/);
   assert.match(about, /<ul class="member-quote-list">/);
   assert.doesNotMatch(about, /class="[^"]*resource-list[^"]*member-quote-list/);
   assert.equal((about.match(/<blockquote>/g) ?? []).length, 3);
@@ -368,22 +405,27 @@ test('About includes the three approved member quotes with role-only attribution
     assert.ok(aboutText.includes(quote));
     assert.ok(aboutText.includes(role));
   }
-  assert.doesNotMatch(about, /ND In Tech member/);
+  assert.doesNotMatch(about, /ND in Tech member/);
 });
 
-test('ND In Tech guides are owned by Library and not duplicated in Resources', () => {
+test('ND in Tech guides are owned by Library and not duplicated in Resources', () => {
   const resources = JSON.parse(read('src/_data/resources.json'));
   const library = JSON.parse(read('src/_data/library.json'));
   const resourceItems = resources.flatMap((section) => section.groups.flatMap((group) => group.items));
-  const guides = library.find((section) => section.title === 'Official Guides');
-  const titles = ['ND Job Hunt Playbook: Interviewing', 'Inclusive Work Culture', 'Inclusive Hiring in Tech'];
+  const guides = library.find((section) => section.title === 'Professional Playbooks');
+  const titles = [
+    'ND Job Hunt Playbook: Interviewing',
+    'ND Job Hunt Playbook: Networking',
+    'Inclusive Work Culture',
+    'Inclusive Hiring in Tech',
+  ];
 
-  assert.ok(guides, 'Library is missing the Official Guides section');
+  assert.ok(guides, 'Library is missing the Professional Playbooks section');
   assert.deepEqual(
     guides.items.map((item) => item.title),
     titles,
   );
-  for (const guide of guides.items) {
+  for (const guide of guides.items.filter((item) => !item.coming_soon)) {
     assert.equal(
       resourceItems.some((item) => item.url === guide.url),
       false,
@@ -463,25 +505,25 @@ test('approved Resources descriptions stay exact', () => {
   assert.equal(disabilityin.title, 'Disability:IN Neurodiversity Roundtable');
 });
 
-test('Library owns the talks and guides while Turing videos stay on Media', () => {
+test('Library owns original talks, presentations, and guides while Media covers external features', () => {
   const library = JSON.parse(read('src/_data/library.json'));
   const media = JSON.parse(read('src/_data/media.json'));
-  const libraryUrls = library.flatMap((section) => section.items.map((item) => item.url));
+  const libraryUrls = library.flatMap((section) => section.items.map((item) => item.url)).filter(Boolean);
   const mediaUrls = media.flatMap((section) =>
     section.items.flatMap((item) => [item.url, ...(item.additional_links ?? []).map((link) => link.url)]),
   );
 
   assert.deepEqual(
     library.map((section) => section.title),
-    ['Official Guides', 'ND Tech Talks', 'Top Talent Spotlights'],
+    ['Professional Playbooks', 'ND Tech Talks', 'Presentations', 'Top Talent Spotlights'],
   );
   assert.deepEqual(
     library.map((section) => section.items.length),
-    [3, 3, 8],
+    [4, 3, 2, 8],
   );
   assert.deepEqual(
     library[0].items.map((item) => item.audience),
-    ['For workers', 'For employers', 'For employers'],
+    ['For workers', 'For workers', 'For employers', 'For employers'],
   );
   assert.deepEqual(
     media.map((section) => section.title),
@@ -489,7 +531,7 @@ test('Library owns the talks and guides while Turing videos stay on Media', () =
   );
   assert.deepEqual(
     media.map((section) => section.items.length),
-    [4, 3],
+    [3, 3],
   );
   const mediaPage = read('_site/media/index.html');
   for (const marker of [
@@ -503,23 +545,22 @@ test('Library owns the talks and guides while Turing videos stay on Media', () =
   }
   assert.equal(
     media[1].items[1].description,
-    'Mihai Todor, freelance software engineer, with host and tech lead Shea Belsky on coding interviews, focus, self-advocacy, and ND In Tech.',
+    'Mihai Todor, freelance software engineer, with host and tech lead Shea Belsky on coding interviews, focus, self-advocacy, and ND in Tech.',
   );
-  assert.equal(media[1].items[0].description, 'Lists ND In Tech as a resource.');
+  assert.equal(media[1].items[0].description, 'Lists ND in Tech as a resource.');
   assert.equal(
     media[1].items[2].description,
-    'ND In Tech listed among Slack groups used to share job postings.',
+    'ND in Tech listed among Slack groups used to share job postings.',
   );
   assert.equal(
-    media[0].items[2].description,
+    media[0].items[1].description,
     'AI researcher and Neurodiverse Hackers co-founder Charlotte Foudy on the community mission.',
   );
   assert.deepEqual(
     media[0].items.map((item) => item.title),
     [
-      'Neurodiversity In Tech',
-      'ND In Tech: History, Importance, Community',
-      'Building an Inclusive Future with Neurodiversity In Tech',
+      'Neurodiversity in Tech',
+      'Building an Inclusive Future with Neurodiversity in Tech',
       'Neurodiversity in Tech',
     ],
   );
@@ -527,24 +568,18 @@ test('Library owns the talks and guides while Turing videos stay on Media', () =
     media[1].items.map((item) => item.title),
     [
       'Neurodiverse Hackers: The Cognitive Edge',
-      'Coding Interviews, ADHD, and Staying Focused with Mihai Todor',
+      'Coding Interviews, ADHD, and Staying Focused',
       '2024 Asian American Employment Plan Report',
     ],
   );
-  const turingCard = media[0].items.find((item) => item.additional_links?.length);
-  assert.equal(turingCard.title, 'ND In Tech: History, Importance, Community');
-  assert.deepEqual(turingCard.additional_links, [
-    {
-      title: 'ND In Tech: Showcase Q&A',
-      url: 'https://www.youtube.com/watch?v=EStNdU5JQo4',
-    },
-  ]);
-  assert.ok(
-    read('src/_includes/resource-list.liquid').includes("source_label = 'by Mark Foudy & Charlotte Foudy'"),
+  const presentations = library.find((section) => section.title === 'Presentations');
+  assert.deepEqual(
+    presentations.items.map((item) => item.title),
+    ['ND in Tech: History, Importance, Community', 'ND in Tech: Showcase Q&A'],
   );
-  assert.equal(
-    turingCard.description,
-    'ND In Tech founder and software engineer Hayley Witherell on community history, followed by a Q&A with Turing executive director Jeff Casimir.',
+  assert.ok(presentations.items.every((item) => item.image && item.image_width === 1280));
+  assert.ok(
+    read('src/_includes/resource-list.liquid').includes("source_label = 'Mark Foudy & Charlotte Foudy'"),
   );
   const resources = JSON.parse(read('src/_data/resources.json'));
   const allDescriptions = [
@@ -599,7 +634,7 @@ test('Library owns the talks and guides while Turing videos stay on Media', () =
       ['Founder & CEO', 'May 2026'],
       ['Founder & Creative Director', 'May 2026'],
       ['Marketing & Communications Professional', 'June 2024'],
-      ['Software Development Student', 'March 2024'],
+      ['Software Developer', 'March 2024'],
       ['Full-Stack & QA Engineer', 'January 2024'],
       ['Support, Data, & QA Specialist', 'January 2024'],
       ['Social & Data Scientist', 'January 2024'],
@@ -619,7 +654,7 @@ test('Library owns the talks and guides while Turing videos stay on Media', () =
     ],
   );
   for (const id of ['9jWzUhdn5C0', 'EStNdU5JQo4']) {
-    assert.ok(mediaUrls.includes(`https://www.youtube.com/watch?v=${id}`));
+    assert.ok(libraryUrls.includes(`https://www.youtube.com/watch?v=${id}`));
   }
 });
 
@@ -645,27 +680,33 @@ test('Library omits source labels on each card', () => {
   const library = read('_site/library/index.html');
   for (const marker of [
     'aria-label="Library sections"',
-    'href="#official-guides"',
+    'href="#professional-playbooks"',
     'href="#nd-tech-talks"',
     'href="#top-talent-spotlights"',
-    'id="official-guides"',
+    'id="professional-playbooks"',
     'id="nd-tech-talks"',
     'id="top-talent-spotlights"',
   ]) {
     assert.ok(library.includes(marker), `Library jump navigation is missing ${marker}`);
   }
-  assert.match(library, /class='resource-audience'>For workers/);
-  assert.match(library, /class='resource-audience'>For employers/);
-  assert.equal((library.match(/class='resource-source-logo/g) ?? []).length, 14);
+  assert.doesNotMatch(library, /class=["']resource-audience["']>For (workers|employers)/);
+  assert.match(library, /Inclusive Practices Playbook<\/h3>/);
+  assert.equal((library.match(/class='resource-source-logo/g) ?? []).length, 0);
+  assert.equal((library.match(/class=["']guide-cover["']/g) ?? []).length, 6);
+  for (const illustration of ['code-of-conduct', 'event-guide']) {
+    assert.ok(library.includes(`/assets/guides/illustrations/${illustration}.svg`));
+  }
   assert.equal((library.match(/class='resource-source'>/g) ?? []).length, 0);
   assert.equal((library.match(/class='resource-card-speaker'/g) ?? []).length, 11);
+  assert.equal((library.match(/class='talk-cover'/g) ?? []).length, 5);
+  assert.equal((library.match(/class='spotlight-cover'/g) ?? []).length, 8);
   assert.equal((library.match(/class='resource-card-spotlight-date'/g) ?? []).length, 0);
   assert.doesNotMatch(library, /June 2026|May 2026|March 2024|January 2024/);
   assert.match(
     library,
     /My Career Path in Tech[\s\S]*?Mihai Todor[\s\S]*?Freelance Software Engineer[\s\S]*?Mihai shares his career journey/,
   );
-  assert.match(library, /<a[\s\S]*?>Mina Raver<\/a>[\s\S]*?Founder & CEO<\/strong>/);
+  assert.match(library, /<a[\s\S]*?>\s*Mina Raver\s*<\/a>[\s\S]*?Founder & CEO<\/strong>/);
 });
 
 test('mobile navigation groups contain four controls in the requested order', () => {
@@ -675,6 +716,64 @@ test('mobile navigation groups contain four controls in the requested order', ()
   assert.ok(primary && secondary, 'Both navigation groups must exist');
   assert.equal((primary.match(/<li>/g) ?? []).length, 4);
   assert.equal((secondary.match(/<li>/g) ?? []).length, 4);
-  assert.match(primary, /href='\/'[\s\S]*href='\/about'[\s\S]*href='\/events'[\s\S]*href='\/resources'/);
-  assert.match(secondary, /href='\/library'[\s\S]*href='\/media'[\s\S]*href='\/contact'[\s\S]*<button/);
+  assert.match(primary, /href='\/'[\s\S]*href='\/about'[\s\S]*href='\/events'[\s\S]*href='\/library'/);
+  assert.match(secondary, /href='\/resources'[\s\S]*href='\/media'[\s\S]*href='\/contact'[\s\S]*<button/);
+});
+
+test('Community documentation lives in the Library and the Event Guide has a dedicated page', () => {
+  const join = read('_site/index.html');
+  const library = read('_site/library/index.html');
+  const events = read('_site/events/index.html');
+  const guide = read('_site/event-guide/index.html');
+  assert.match(join, /Join Our Slack/);
+  assert.doesNotMatch(join, /Free to join/);
+  assert.match(read('_site/about/index.html'), /a free, neurodivergent-led Slack community/);
+  assert.doesNotMatch(join, /href=["']\/code-of-conduct\/["']/);
+  assert.match(library, /id="member-handbook"/);
+  assert.match(library, /href="\/code-of-conduct\/"/);
+  assert.doesNotMatch(library, /href="\/about\/#community-values"/);
+  assert.match(read('_site/about/index.html'), /id=["']community-values["']/);
+  assert.match(library, /href="\/event-guide\/"/);
+  assert.match(events, /href="\/event-guide\/"/);
+  assert.doesNotMatch(events, /No Recording:/);
+  assert.match(guide, /No Recording:/);
+  assert.doesNotMatch(guide, /<footer[^>]*>[\s\S]*href=["']\/code-of-conduct\/["']/);
+});
+
+test('all referenced Slack channels link to their workspace channel', () => {
+  for (const slug of ['events', 'event-guide', 'code-of-conduct']) {
+    const page = read(`_site/${slug}/index.html`);
+    const main = page.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+    const channelNames = main.replace(/<[^>]*>/g, ' ').match(/#[a-z-]+\b/g) ?? [];
+    const linkedNames =
+      main.match(
+        /<a\b[^>]*href=["']https:\/\/nd-in-tech\.slack\.com\/archives\/[A-Z0-9]+["'][^>]*>\s*#[a-z-]+\s*<\/a\s*>/g,
+      ) ?? [];
+    assert.ok(channelNames.length > 0, slug);
+    assert.equal(linkedNames.length, channelNames.length, slug);
+    assert.doesNotMatch(main, /<code>#[a-z-]+<\/code>/);
+  }
+});
+
+test('Professional guides are native pages and do not require LinkedIn', () => {
+  const library = read('_site/library/index.html');
+  assert.match(library, /class='resource-card-title'>Networking/);
+  assert.match(library, />Interviewing<\/a>/);
+  assert.match(library, /Coming soon/);
+  for (const slug of ['interviewing', 'inclusive-work-culture', 'inclusive-hiring']) {
+    const page = read('_site/library/' + slug + '/index.html');
+    assert.doesNotMatch(page, /linkedin.com\/embed|Original post|View and share on LinkedIn/);
+    assert.match(page, /Guide text/);
+  }
+  assert.doesNotMatch(read('src/_headers'), /linkedin.com\/embed/);
+});
+
+test('all completed guide pages host eight native text tips without redundant slides', () => {
+  for (const slug of ['interviewing', 'inclusive-work-culture', 'inclusive-hiring']) {
+    const page = read(`_site/library/${slug}/index.html`);
+    assert.doesNotMatch(page, /guide-slide|swiper|splide/);
+    assert.match(page, /id=["']guide-text-heading["']/);
+    assert.equal((page.match(/<strong>Do:<\/strong>/g) ?? []).length, 8);
+    assert.equal((page.match(/<strong>Don't:<\/strong>/g) ?? []).length, 8);
+  }
 });
