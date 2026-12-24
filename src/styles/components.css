@@ -180,28 +180,37 @@ body.dark-mode iframe {
 }
 
 .calendar-status {
-  min-height: 2rem;
-  margin: 0 0 0.5rem;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   display: flex;
-  align-items: center;
-  gap: 0.65rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1rem;
   color: var(--text-muted);
+  background: var(--surface);
   font-weight: 700;
+  text-align: center;
 }
 
-.calendar-status.is-loading::before {
-  width: 1rem;
-  height: 1rem;
-  flex: 0 0 auto;
-  border: 0.18rem solid var(--border);
-  border-top-color: var(--accent);
-  border-radius: 50%;
+.calendar-status.is-loading {
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.calendar-status.is-loading::after {
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background:
+    repeating-linear-gradient(to right, var(--border) 0 1px, transparent 1px calc(100% / 7)),
+    repeating-linear-gradient(to bottom, var(--border) 0 1px, transparent 1px calc(100% / 5));
   content: '';
-  animation: calendar-spin 750ms linear infinite;
 }
 
-@keyframes calendar-spin {
-  to {
-    transform: rotate(1turn);
-  }
+.calendar-embed:has(.calendar-status:not(.hidden)) .calendar {
+  visibility: hidden;
 }

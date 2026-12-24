@@ -1,12 +1,12 @@
 ---
 layout: base.liquid
-title: events
+title: Events
 description: Neurodiversity in Tech scheduled events
 ---
 
 <h1>Events</h1>
 
-<p>See upcoming Neurodiversity In Tech community events.</p>
+<p>Our community meets on the fourth Wednesday of each month. Check the calendar for times and changes.</p>
 
 <section
   class="embed-card"
@@ -15,33 +15,68 @@ description: Neurodiversity in Tech scheduled events
   <div class="embed-header">
     <div>
       <h2 id="events-calendar-heading">Community Calendar</h2>
-      <p>Browse dates and event details in the embedded calendar.</p>
+      <p>Community events, neurodiversity and disability awareness dates, and other observances.</p>
     </div>
-    <a
-      class="embed-link"
-      href="https://calendar.google.com/calendar/embed?showCalendars=0&showPrint=0&showDate=0&showNav=0&showTitle=0&src=bmRpdGNvbW11bml0eUBnbWFpbC5jb20"
-      target="_blank"
-      rel="noreferrer"
-      >Open calendar in a new tab</a
-    >
+    <div class="calendar-actions">
+      <a
+        class="embed-link"
+        href="https://calendar.google.com/calendar/embed?showCalendars=0&showPrint=0&showDate=0&showNav=0&showTitle=0&src=bmRpdGNvbW11bml0eUBnbWFpbC5jb20"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open calendar in a new tab"
+        >Open Calendar</a
+      >
+      <a
+        class="embed-link"
+        href="https://calendar.google.com/calendar/u/0?cid=bmRpdGNvbW11bml0eUBnbWFpbC5jb20"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Subscribe to calendar"
+        >Subscribe</a
+      >
+    </div>
   </div>
 
-  <p
-    class="calendar-status is-loading"
-    role="status"
-    aria-live="polite"
-  >
-    Loading calendar…
-  </p>
-  <iframe
-    class="calendar"
-    title="Neurodiversity In Tech events calendar"
-    src="https://calendar.google.com/calendar/embed?showCalendars=0&showPrint=0&showDate=0&showNav=0&showTitle=0&src=bmRpdGNvbW11bml0eUBnbWFpbC5jb20"
-    loading="lazy"
-  >
-    <a
-      href="https://calendar.google.com/calendar/embed?showCalendars=0&showPrint=0&showDate=0&showNav=0&showTitle=0&src=bmRpdGNvbW11bml0eUBnbWFpbC5jb20"
-      >Open the Neurodiversity In Tech events calendar</a
+  <div class="calendar-embed">
+    <p
+      class="calendar-status is-loading hidden"
+      role="status"
+      aria-live="polite"
     >
-  </iframe>
+      Loading calendar…
+    </p>
+    <iframe
+      class="calendar"
+      title="Neurodiversity in Tech events calendar"
+      src="https://calendar.google.com/calendar/embed?showCalendars=0&showPrint=0&showDate=0&showNav=0&showTitle=0&src=bmRpdGNvbW11bml0eUBnbWFpbC5jb20"
+      loading="lazy"
+    >
+      <a
+        href="https://calendar.google.com/calendar/embed?showCalendars=0&showPrint=0&showDate=0&showNav=0&showTitle=0&src=bmRpdGNvbW11bml0eUBnbWFpbC5jb20"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Open the Neurodiversity in Tech events calendar</a
+      >
+    </iframe>
+  </div>
+</section>
+
+<p class="event-guide-link">New to our events? Read the <a href="/event-guide/">Event Guide</a>.</p>
+
+<section
+  class="resource-section"
+  aria-labelledby="donut-coffee-chats"
+>
+  <h2 id="donut-coffee-chats">Donut Coffee Chats</h2>
+  <p>
+    Looking to meet other members one-on-one? Join
+    <a
+      href="https://nd-in-tech.slack.com/archives/C06799VRDUP"
+      target="_blank"
+      rel="noopener noreferrer"
+      >#ndit-donut</a
+    >
+    in our Slack community. The Donut bot randomly introduces you to another member, and you schedule your own
+    informal coffee chat at a time that works for both of you.
+  </p>
 </section>

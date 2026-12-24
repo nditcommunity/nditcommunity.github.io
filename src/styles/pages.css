@@ -100,10 +100,16 @@ main:has(.home) {
 
 /* ---------- EVENTS AND CONTACT ---------- */
 
+.calendar-embed {
+  position: relative;
+  height: 21.7rem;
+  overflow: hidden;
+  border-radius: var(--radius-medium);
+}
+
 .calendar {
   height: 24rem;
   margin-top: -2.3rem;
-  clip-path: inset(2.3rem 0 0);
 }
 
 .contact-form {
@@ -196,7 +202,11 @@ main:has(.home) {
 
 /* ---------- EXTERNAL LINKS ---------- */
 
-main a[target='_blank']:not(.join-btn):not(.embed-link)::after {
+main
+  a[target='_blank']:not(.join-btn):not(.embed-link):not(.resource-card-external-link):not(
+    .attribution-link
+  )::after,
+.resource-card-link-tail::after {
   width: 0.8em;
   height: 0.8em;
   margin-left: 0.25em;
@@ -217,14 +227,55 @@ main a[target='_blank']:not(.join-btn):not(.embed-link)::after {
 }
 
 .resource-jump-nav {
-  margin-top: 1.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0.5rem;
 }
 
 .resource-jump-nav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow-wrap: anywhere;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+  background: var(--surface);
   font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.resource-jump-nav a:hover {
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+  text-decoration: underline;
+}
+
+.resource-jump-nav a:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* Balance five destinations across three columns and two full-width rows. */
+@media (min-width: 44rem) {
+  .resource-jump-nav--five {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .resource-jump-nav--five a {
+    grid-column: span 2;
+  }
+
+  .resource-jump-nav--five a:nth-last-child(-n + 2),
+  .resource-jump-nav--five a:last-child:nth-child(odd) {
+    grid-column: span 3;
+  }
 }
 
 .resource-section > h2 {
@@ -275,6 +326,7 @@ main .resource-list li:hover {
 
 .resource-card-text {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .resource-audience {
@@ -431,3 +483,150 @@ main .resource-list li:hover {
   margin: 0.4rem 0 0;
   color: var(--text-muted);
 }
+
+/* Compact attribution links retain the site's card treatment. */
+main .attribution-cards {
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+}
+
+.attribution-cards li {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+}
+
+.attribution-cards a {
+  min-height: 2.75rem;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-medium);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.attribution-cards a:hover {
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+}
+
+.attribution-detail {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 44rem) {
+  main .attribution-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 44rem) {
+  .resource-jump-nav--six {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.guide-title {
+  max-width: none;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.guide-title span {
+  display: block;
+}
+
+.guide-text-section {
+  margin-top: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+/* Guide titles align with the site-wide page heading baseline. */
+.guide-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  column-gap: 1rem;
+}
+
+.guide-page-header h1 {
+  flex: 1 1 21rem;
+  min-width: 0;
+  margin-bottom: 0.5em;
+}
+
+.guide-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  margin-top: max(0px, calc((clamp(2rem, 5vw, 3rem) * 1.2 - 2.75rem) / 2));
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.guide-back-link:hover {
+  text-decoration: underline;
+}
+
+main .stack-command-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.stack-command-cards li {
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.stack-command-cards code {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-small);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brand-black);
+  background: var(--brand-cyan);
+}
+
+.stack-command-cards li:nth-child(2) code {
+  background: var(--brand-orchid);
+}
+
+.stack-command-cards li:nth-child(3) code {
+  background: var(--brand-gold);
+}
+
+.stack-command-cards p {
+  margin: 0.6rem 0 0;
+}
+
+@media (min-width: 44rem) {
+  main .stack-command-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+#event-guide {
+  margin-top: 1.25rem;
+}
+
