@@ -6,14 +6,9 @@
   >
   <title>
     {%- if title and title != 'Neurodiversity in Tech' -%}
-      {%- if title == 'External Resources' -%}
-        {{ title }}
-      {%- else -%}
-        {{ title | capitalize }}
-      {%- endif %}
-      | Neurodiversity In Tech
+      {{ title | escape }} | Neurodiversity in Tech
     {%- else -%}
-      Neurodiversity In Tech
+      Neurodiversity in Tech
     {%- endif -%}
   </title>
   <link
@@ -47,7 +42,7 @@
   <!-- Preview Card data -->
   <meta
     property='og:title'
-    content='Neurodiversity In Tech'
+    content='Neurodiversity in Tech'
   >
   <meta
     property='og:type'
@@ -67,7 +62,7 @@
   >
   <meta
     property='og:site_name'
-    content='Neurodiversity In Tech'
+    content='Neurodiversity in Tech'
   >
 
   <!-- Twitter Card data -->
@@ -81,7 +76,7 @@
   >
   <meta
     name='twitter:title'
-    content='Neurodiversity In Tech'
+    content='Neurodiversity in Tech'
   >
   <meta
     name='twitter:description'

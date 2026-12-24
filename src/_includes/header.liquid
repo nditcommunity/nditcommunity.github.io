@@ -3,8 +3,16 @@
     <a
       class='brand'
       href='/'
-      >Neurodiversity In Tech</a
     >
+      <img
+        class='brand-logo'
+        src='/icon.svg'
+        alt=''
+        width='772'
+        height='777'
+      >
+      <span>Neurodiversity in Tech</span>
+    </a>
   </div>
 
   <nav
@@ -45,11 +53,11 @@
       <li>
         <a
           class='nav-item'
-          href='/resources'
-          {% if page.url == '/resources/' %}
+          href='/library'
+          {% if page.url == '/library/' %}
             aria-current='page'
           {% endif %}
-          >Resources</a
+          >Library</a
         >
       </li>
     </ul>
@@ -57,11 +65,11 @@
       <li>
         <a
           class='nav-item'
-          href='/library'
-          {% if page.url == '/library/' %}
+          href='/resources'
+          {% if page.url == '/resources/' %}
             aria-current='page'
           {% endif %}
-          >Library</a
+          >Resources</a
         >
       </li>
       <li>
@@ -91,16 +99,32 @@
           aria-label='Switch to dark mode'
           title='Switch to dark mode'
         >
-          <span
+          <svg
             class='sun-icon theme-icon hidden'
+            viewBox='0 0 24 24'
             aria-hidden='true'
-            >☀︎</span
+            focusable='false'
+            fill='none'
+            stroke='currentColor'
+            stroke-width='1.75'
+            stroke-linecap='round'
           >
-          <span
+            <circle cx='12' cy='12' r='4'></circle>
+            <path d='M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42'></path>
+          </svg>
+          <svg
             class='moon-icon theme-icon'
+            viewBox='0 0 24 24'
             aria-hidden='true'
-            >☾</span
+            focusable='false'
+            fill='none'
+            stroke='currentColor'
+            stroke-width='1.75'
+            stroke-linecap='round'
+            stroke-linejoin='round'
           >
+            <path d='M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z'></path>
+          </svg>
         </button>
       </li>
     </ul>

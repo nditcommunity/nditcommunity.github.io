@@ -1,6 +1,6 @@
-# Neurodiversity In Tech Website
+# Neurodiversity in Tech Website
 
-The source for the official [Neurodiversity In Tech](https://nd-in-tech.org) website. Neurodiversity In Tech
+The source for the official [Neurodiversity in Tech](https://nd-in-tech.org) website. Neurodiversity in Tech
 is a neurodivergent-led community for people working in and around technology.
 
 The site is a static [Eleventy](https://www.11ty.dev/) project built with Liquid templates, HTML, CSS, and
