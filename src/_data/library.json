@@ -1,24 +1,47 @@
 [
   {
-    "title": "Official Guides",
+    "title": "Professional Playbooks",
     "items": [
       {
         "title": "ND Job Hunt Playbook: Interviewing",
         "url": "https://www.linkedin.com/posts/nditcommunity_neurodiversityintech-thoughtdiversity-interviewtips-activity-7215788366162800642-Fcgt/",
         "description": "Interview tips for neurodivergent workers exploring new opportunities.",
-        "audience": "For workers"
+        "audience": "For workers",
+        "page_url": "/library/interviewing/",
+        "card_title": "Interviewing",
+        "guide_cover": "/assets/guides/illustrations/interviewing.svg",
+        "guide_cover_width": 640,
+        "guide_cover_height": 280
+      },
+      {
+        "title": "ND Job Hunt Playbook: Networking",
+        "description": "Building meaningful professional connections and community.",
+        "audience": "For workers",
+        "coming_soon": true,
+        "card_title": "Networking",
+        "guide_cover": "/assets/guides/illustrations/networking.svg",
+        "guide_cover_width": 640,
+        "guide_cover_height": 280
       },
       {
         "title": "Inclusive Work Culture",
-        "url": "https://www.linkedin.com/posts/nditcommunity_neurodiversityintech-inclusiveworkculture-activity-7170491619035533313-mB2F/",
+        "url": "https://www.linkedin.com/feed/update/urn:li:activity:7170491619035533313/",
         "description": "Ways teams can create a more inclusive workplace for neurodivergent professionals.",
-        "audience": "For employers"
+        "audience": "For employers",
+        "page_url": "/library/inclusive-work-culture/",
+        "guide_cover": "/assets/guides/illustrations/inclusive-work-culture.svg",
+        "guide_cover_width": 640,
+        "guide_cover_height": 280
       },
       {
         "title": "Inclusive Hiring in Tech",
         "url": "https://www.linkedin.com/posts/nditcommunity_neurodiversityintech-interviewprocess-inclusionmatters-activity-7146683377931202560-XC9E/",
         "description": "Ideas for making hiring and interview processes more inclusive.",
-        "audience": "For employers"
+        "audience": "For employers",
+        "page_url": "/library/inclusive-hiring/",
+        "guide_cover": "/assets/guides/illustrations/inclusive-hiring.svg",
+        "guide_cover_width": 640,
+        "guide_cover_height": 280
       }
     ]
   },
@@ -30,21 +53,51 @@
         "url": "https://www.youtube.com/watch?v=0QR8FSouQSs",
         "speaker_name": "Mihai Todor",
         "speaker_role": "Freelance Software Engineer",
-        "description": "Mihai shares his career journey in technology."
+        "description": "Mihai shares his career journey in technology.",
+        "image": "/assets/talks/mihai-todor.jpg",
+        "image_width": 640,
+        "image_height": 480
       },
       {
         "title": "Leadership from the Autistic Perspective",
         "url": "https://www.youtube.com/watch?v=I6ugv7stPFY",
         "speaker_name": "Shea Belsky",
         "speaker_role": "Tech Lead and Autistic Techie podcast host",
-        "description": "Shea discusses autistic perspectives on leadership."
+        "description": "Shea discusses autistic perspectives on leadership.",
+        "image": "/assets/talks/shea-belsky.jpg",
+        "image_width": 1280,
+        "image_height": 720
       },
       {
         "title": "Neurodiversity as an Asset in Tech",
         "url": "https://www.youtube.com/watch?v=RJTJGzorIJ8",
         "speaker_name": "Adam Compton",
         "speaker_role": "Principal Engineer",
-        "description": "Adam explores the value of neurodiversity in the tech industry."
+        "description": "Adam explores the value of neurodiversity in the tech industry.",
+        "image": "/assets/talks/adam-compton.jpg",
+        "image_width": 640,
+        "image_height": 480
+      }
+    ]
+  },
+  {
+    "title": "Presentations",
+    "items": [
+      {
+        "title": "ND in Tech: History, Importance, Community",
+        "url": "https://www.youtube.com/watch?v=9jWzUhdn5C0",
+        "description": "ND in Tech founder and software engineer Hayley Witherell discusses the community’s history and importance at Turing School of Software & Design.",
+        "image": "/assets/talks/history-community.jpg",
+        "image_width": 1280,
+        "image_height": 720
+      },
+      {
+        "title": "ND in Tech: Showcase Q&A",
+        "url": "https://www.youtube.com/watch?v=EStNdU5JQo4",
+        "description": "Hayley Witherell joins Turing executive director Jeff Casimir for the alumni showcase Q&A.",
+        "image": "/assets/talks/showcase-qa.jpg",
+        "image_width": 1280,
+        "image_height": 720
       }
     ]
   },
@@ -56,56 +109,72 @@
         "url": "https://www.linkedin.com/feed/update/urn:li:activity:7475235166890680320/",
         "spotlight_role": "Organization Founder",
         "spotlight_date": "June 2026",
-        "description": "David runs Professionally Neurospicy and has healthcare and community organizing skills."
+        "description": "David runs Professionally Neurospicy and has healthcare and community organizing skills.",
+        "image": "/assets/spotlights/david-raynor.jpeg",
+        "image_size": 1080
       },
       {
         "title": "Mina Raver",
         "url": "https://www.linkedin.com/feed/update/urn:li:activity:7465521188925050881/",
         "spotlight_role": "Founder & CEO",
         "spotlight_date": "May 2026",
-        "description": "Mina’s skills span public health, neuroscience, and organizational psychology."
+        "description": "Mina’s skills span public health, neuroscience, and organizational psychology.",
+        "image": "/assets/spotlights/mina-raver.jpeg",
+        "image_size": 1080
       },
       {
         "title": "Lauren McAuliffe",
         "url": "https://www.linkedin.com/feed/update/urn:li:activity:7462652792231342080/",
         "spotlight_role": "Founder & Creative Director",
         "spotlight_date": "May 2026",
-        "description": "Lauren focuses on inclusive design and accessibility at 7Magnolia."
+        "description": "Lauren focuses on inclusive design and accessibility at 7Magnolia.",
+        "image": "/assets/spotlights/lauren-mcauliffe.jpeg",
+        "image_size": 1080
       },
       {
         "title": "Sarah L. Minor",
         "url": "https://www.linkedin.com/posts/talentspotlight-neurodiversityintech-ugcPost-7207415617639882752-PxjW/",
         "spotlight_role": "Marketing & Communications Professional",
         "spotlight_date": "June 2024",
-        "description": "Sarah brings award-winning work and board experience."
+        "description": "Sarah brings award-winning work and board experience.",
+        "image": "/assets/spotlights/sarah-minor.png",
+        "image_size": 447
       },
       {
         "title": "Aurora Sanderson",
         "url": "https://www.linkedin.com/feed/update/urn:li:activity:7169459174446186497/",
-        "spotlight_role": "Software Development Student",
+        "spotlight_role": "Software Developer",
         "spotlight_date": "March 2024",
-        "description": "Aurora combines technical training with organization and interpersonal skills."
+        "description": "Aurora combines technical training with organization and interpersonal skills.",
+        "image": "/assets/spotlights/aurora-sanderson.png",
+        "image_size": 447
       },
       {
         "title": "Amadaya Michael",
         "url": "https://www.linkedin.com/posts/talentspotlight-opentowork-neurodiversityintech-ugcPost-7157823813542453248-oE6X/",
         "spotlight_role": "Full-Stack & QA Engineer",
         "spotlight_date": "January 2024",
-        "description": "Amadaya graduated with a computer science degree from the University of New Mexico."
+        "description": "Amadaya graduated with a computer science degree from the University of New Mexico.",
+        "image": "/assets/spotlights/amadaya-michael.png",
+        "image_size": 447
       },
       {
         "title": "Amand Milette",
         "url": "https://www.linkedin.com/posts/talentspotlight-opentowork-neurodiversityintech-ugcPost-7155318824257392640-s4J8/",
         "spotlight_role": "Support, Data, & QA Specialist",
         "spotlight_date": "January 2024",
-        "description": "Amand brings a decade of administration and operations experience."
+        "description": "Amand brings a decade of administration and operations experience.",
+        "image": "/assets/spotlights/amand-milette.png",
+        "image_size": 447
       },
       {
         "title": "Matt Duell",
         "url": "https://www.linkedin.com/posts/talentspotlight-opentowork-neurodiversityintech-ugcPost-7152740751490080768-NSWc/",
         "spotlight_role": "Social & Data Scientist",
         "spotlight_date": "January 2024",
-        "description": "Matt moved from blue-collar work to a doctorate in political science."
+        "description": "Matt moved from blue-collar work to a doctorate in political science.",
+        "image": "/assets/spotlights/matt-duell.png",
+        "image_size": 447
       }
     ]
   }

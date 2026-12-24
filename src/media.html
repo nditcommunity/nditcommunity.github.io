@@ -6,8 +6,6 @@ description: press releases and other social highlights of Neurodiversity in Tec
 
 <h1>Media Coverage</h1>
 
-<p>Explore features, conversations, and community highlights about ND In Tech.</p>
-
 <nav
   class="resource-jump-nav"
   aria-label="Media sections"
@@ -19,7 +17,7 @@ description: press releases and other social highlights of Neurodiversity in Tec
 
 {% for section in media %}
 <section
-  class="resource-section"
+  class="resource-section directory-section"
   id="{{ section.title | slugify }}"
 >
   <h2>{{ section.title }}</h2>
