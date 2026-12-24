@@ -199,6 +199,9 @@ test.describe('theme behavior', () => {
     await page.reload();
     await expect(page.locator('html')).toHaveClass(/dark-mode/);
     await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible();
+    await expect(page.locator('.theme-toggle svg.sun-icon')).toBeVisible();
+    await expect(page.locator('.theme-toggle svg.sun-icon')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('.theme-toggle svg.moon-icon')).toBeHidden();
   });
 
   test('legacy saved theme names are migrated', async ({ page }) => {
