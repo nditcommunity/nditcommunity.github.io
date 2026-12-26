@@ -39,6 +39,18 @@
     content='{{ description | default: "Neurodivergent-led, Neurodivergent-driven: Shaping our space in tech" }}'
   >
 
+  {% if noindex %}
+    <meta
+      name='robots'
+      content='noindex'
+    >
+  {% else %}
+    <link
+      rel='canonical'
+      href='{{ site.url }}{{ page.url }}'
+    >
+  {% endif %}
+
   <!-- Preview Card data -->
   <meta
     property='og:title'
@@ -50,7 +62,7 @@
   >
   <meta
     property='og:url'
-    content='https://nd-in-tech.org'
+    content='{{ site.url }}{{ page.url }}'
   >
   <meta
     property='og:image'
@@ -88,7 +100,7 @@
   >
   <meta
     name='twitter:url'
-    content='https://nd-in-tech.org'
+    content='{{ site.url }}{{ page.url }}'
   >
 
   <link

@@ -777,3 +777,51 @@ test('all completed guide pages host eight native text tips without redundant sl
     assert.equal((page.match(/<strong>Don't:<\/strong>/g) ?? []).length, 8);
   }
 });
+
+test('generated pages point to their production canonical and social URLs', () => {
+  const outputRoot = path.join(projectRoot, '_site');
+  const origin = 'https://nd-in-tech.org';
+  for (const file of walk(outputRoot).filter((file) => file.endsWith('.html'))) {
+    const html = fs.readFileSync(file, 'utf8');
+    const relative = path.relative(outputRoot, file).split(path.sep).join('/');
+    if (relative === '404.html') {
+      assert.match(html, /name=['"]robots['"]\s+content=['"]noindex['"]/);
+      assert.doesNotMatch(html, /rel=['"]canonical['"]/);
+      continue;
+    }
+    const route = '/' + relative.replace(/index\.html$/, '');
+    const expected = origin + route;
+    for (const attribute of [
+      `rel=['"]canonical['"]`,
+      `property=['"]og:url['"]`,
+      `name=['"]twitter:url['"]`,
+    ]) {
+      const tag = html.match(new RegExp('<(?:link|meta)\\s+' + attribute + '[^>]*>'));
+      assert.ok(tag, `Missing metadata for ${relative}`);
+      assert.ok(tag[0].includes(expected + "'") || tag[0].includes(expected + '"'));
+    }
+  }
+});
+
+test('sitemap enumerates exactly the generated indexable pages and robots advertises it', () => {
+  const outputRoot = path.join(projectRoot, '_site');
+  const origin = 'https://nd-in-tech.org';
+  const expected = walk(outputRoot)
+    .filter((file) => file.endsWith('index.html'))
+    .map(
+      (file) =>
+        origin +
+        '/' +
+        path
+          .relative(outputRoot, file)
+          .split(path.sep)
+          .join('/')
+          .replace(/index\.html$/, ''),
+    )
+    .sort();
+  const sitemap = read('_site/sitemap.xml');
+  const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]).sort();
+  assert.deepEqual(routes, expected);
+  assert.equal(new Set(routes).size, routes.length);
+  assert.match(read('_site/robots.txt'), /Sitemap: https:\/\/nd-in-tech\.org\/sitemap\.xml/);
+});
