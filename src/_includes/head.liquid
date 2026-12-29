@@ -6,14 +6,9 @@
   >
   <title>
     {%- if title and title != 'Neurodiversity in Tech' -%}
-      {%- if title == 'External Resources' -%}
-        {{ title }}
-      {%- else -%}
-        {{ title | capitalize }}
-      {%- endif %}
-      | Neurodiversity In Tech
+      {{ title | escape }} | Neurodiversity in Tech
     {%- else -%}
-      Neurodiversity In Tech
+      Neurodiversity in Tech
     {%- endif -%}
   </title>
   <link
@@ -44,10 +39,22 @@
     content='{{ description | default: "Neurodivergent-led, Neurodivergent-driven: Shaping our space in tech" }}'
   >
 
+  {% if noindex %}
+    <meta
+      name='robots'
+      content='noindex'
+    >
+  {% else %}
+    <link
+      rel='canonical'
+      href='{{ site.url }}{{ page.url }}'
+    >
+  {% endif %}
+
   <!-- Preview Card data -->
   <meta
     property='og:title'
-    content='Neurodiversity In Tech'
+    content='Neurodiversity in Tech'
   >
   <meta
     property='og:type'
@@ -55,7 +62,7 @@
   >
   <meta
     property='og:url'
-    content='https://nd-in-tech.org'
+    content='{{ site.url }}{{ page.url }}'
   >
   <meta
     property='og:image'
@@ -67,7 +74,7 @@
   >
   <meta
     property='og:site_name'
-    content='Neurodiversity In Tech'
+    content='Neurodiversity in Tech'
   >
 
   <!-- Twitter Card data -->
@@ -81,7 +88,7 @@
   >
   <meta
     name='twitter:title'
-    content='Neurodiversity In Tech'
+    content='Neurodiversity in Tech'
   >
   <meta
     name='twitter:description'
@@ -93,7 +100,7 @@
   >
   <meta
     name='twitter:url'
-    content='https://nd-in-tech.org'
+    content='{{ site.url }}{{ page.url }}'
   >
 
   <link
