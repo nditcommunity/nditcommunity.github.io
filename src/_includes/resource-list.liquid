@@ -1,6 +1,12 @@
 <ul class='resource-list'>
   {% for item in list_items %}
-    <li>
+    <li
+      {% if item.coming_soon %}
+        class='resource-card--unavailable'
+      {% elsif item.additional_links == blank %}
+        class='resource-card--single-link'
+      {% endif %}
+    >
       {% assign source = item.url | split: '/' | slice: 2 | first %}
       {% assign source_label = source %}
       {% assign source_kind = 'placeholder' %}
@@ -20,7 +26,7 @@
         {% assign source_label = 'Wikipedia' %}
         {% assign source_logo = '/assets/logos/wikipedia.ico' %}
       {% elsif item.url contains 'amazon.com' %}
-        {% assign source_label = 'by Mark Foudy & Charlotte Foudy' %}
+        {% assign source_label = 'Mark Foudy & Charlotte Foudy' %}
         {% assign source_logo = '/assets/logos/amazon.ico' %}
       {% elsif source == 'www.neurodiversion.org' or source == 'neurodiversion.org' %}
         {% assign source_label = 'NeuroDiversion' %}
@@ -71,24 +77,90 @@
         {% assign source_label = 'Design Jobs' %}
         {% assign source_logo = '/assets/logos/design-jobs.png' %}
       {% elsif item.url contains 'nd-in-tech.org' %}
-        {% assign source_label = 'ND In Tech' %}
+        {% assign source_label = 'ND in Tech' %}
         {% assign source_logo = '/assets/logos/nd-in-tech.svg' %}
       {% endif %}
       {% if page.url == '/library/' %}
-        {% assign source_label = 'Neurodiversity In Tech' %}
+        {% assign source_label = 'Neurodiversity in Tech' %}
         {% unless source_kind == 'youtube' or source_kind == 'linkedin' %}
           {% assign source_logo = '/icon.svg' %}
         {% endunless %}
       {% endif %}
+      {% if page.url == '/library/' and item.guide_cover %}
+        <img
+          class='guide-cover'
+          src='{{ item.guide_cover }}'
+          alt=''
+          width='{{ item.guide_cover_width | default: 447 }}'
+          height='{{ item.guide_cover_height | default: 447 }}'
+          loading='lazy'
+        >
+      {% endif %}
+      {% if page.url == '/library/' and item.image_width and item.image %}
+        <img
+          class='talk-cover'
+          src='{{ item.image }}'
+          alt=''
+          width='{{ item.image_width }}'
+          height='{{ item.image_height }}'
+          loading='lazy'
+        >
+      {% endif %}
+      {% if page.url == '/library/' and item.spotlight_role and item.image %}
+        <div
+          class='spotlight-art'
+          data-portrait='{{ item.image | split: "/" | last | split: "." | first }}'
+        >
+          <img
+            class='spotlight-cover'
+            src='{{ item.image }}'
+            alt=''
+            width='{{ item.image_size }}'
+            height='{{ item.image_size }}'
+            loading='lazy'
+          >
+          <span
+            class='spotlight-portrait-mask'
+            aria-hidden='true'
+          >
+            <img
+              class='spotlight-portrait'
+              src='{{ item.image }}'
+              alt=''
+              width='{{ item.image_size }}'
+              height='{{ item.image_size }}'
+              loading='lazy'
+            >
+          </span>
+        </div>
+      {% endif %}
       <div class='resource-card-heading'>
-        {% if source_logo != '' %}
+        {% if page.url == '/library/' %}
+          {% assign icon_kind = 'guide' %}
+          {% if item.spotlight_role %}
+            {% assign icon_kind = 'spotlight' %}
+          {% elsif item.speaker_name %}
+            {% assign icon_kind = 'talk' %}
+          {% elsif item.audience == 'For workers' %}
+            {% assign icon_kind = 'playbook' %}
+          {% elsif item.audience == 'For employers' %}
+            {% assign icon_kind = 'employers' %}
+          {% endif %}
+          {% unless item.guide_cover or item.spotlight_role %}
+            {% unless item.image_width and item.image %}
+              {% include 'library-icon' %}
+            {% endunless %}
+          {% endunless %}
+        {% elsif source_logo != '' %}
           <img
             class='resource-source-logo'
             src='{{ source_logo }}'
             alt=''
+            width='42'
+            height='42'
             loading='lazy'
           >
-        {% else %}
+        {% elsif source_kind == 'youtube' or source_kind == 'linkedin' %}
           <span
             class='resource-source-logo resource-source-logo--{{ source_kind }}'
             aria-hidden='true'
@@ -108,13 +180,11 @@
                   fill='currentColor'
                 ></path>
               </svg>
-            {% else -%}
-              ↗
-            {%- endif %}
+            {% endif %}
           </span>
         {% endif %}
         <div class='resource-card-text'>
-          {% if item.audience -%}
+          {% if item.audience and page.url != '/library/' -%}
             <span class='resource-audience'>{{ item.audience }}</span>
           {%- endif %}
           {% unless source_label == item.title
@@ -130,18 +200,38 @@
             </span>
           {% endunless %}
           <div class='resource-card-links'>
-            <a
-              href='{{ item.url }}'
-              target='_blank'
-              rel='noreferrer'
-            >
-              {{- item.title -}}
-            </a>
+            {% if item.coming_soon %}
+              <div class='resource-card-title-row'>
+                <span class='resource-card-title'>{{ item.card_title | default: item.title }}</span>
+                <span class='resource-coming-soon'>Coming soon</span>
+              </div>
+            {% elsif item.page_url %}
+              <a
+                href='{{ item.page_url }}'
+                {% if item.card_title %}
+                  aria-label='{{ item.card_title }} (ND Job Hunt Playbook)'
+                {% endif %}
+              >
+                {{- item.card_title | default: item.title -}}
+              </a>
+            {% else %}
+              <a
+                href='{{ item.url }}'
+                class='resource-card-external-link'
+                target='_blank'
+                rel='noopener noreferrer'
+                aria-description='Opens in a new tab'
+              >
+                {{- item.title -}}
+              </a>
+            {% endif %}
             {% for link in item.additional_links %}
               <a
                 href='{{ link.url }}'
+                class='resource-card-external-link'
                 target='_blank'
-                rel='noreferrer'
+                rel='noopener noreferrer'
+                aria-description='Opens in a new tab'
               >
                 {{- link.title -}}
               </a>

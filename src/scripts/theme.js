@@ -27,7 +27,7 @@ const applyTheme = (theme) => {
   }
 
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  themeColor?.setAttribute('content', isDarkMode ? '#121016' : '#f7f5fa');
+  themeColor?.setAttribute('content', isDarkMode ? '#141819' : '#f8faf9');
 };
 
 let savedTheme;

@@ -23,7 +23,7 @@ main:has(.home) {
   content: '';
   position: absolute;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  background: color-mix(in srgb, var(--brand-orchid) 32%, transparent);
   pointer-events: none;
 }
 
@@ -39,6 +39,7 @@ main:has(.home) {
   height: 9rem;
   bottom: -5rem;
   left: -3rem;
+  background: color-mix(in srgb, var(--brand-cyan) 28%, transparent);
 }
 
 .tagline {
@@ -64,8 +65,8 @@ main:has(.home) {
   justify-content: center;
   border: 0.15rem solid transparent;
   border-radius: 999px;
-  color: var(--accent-contrast);
-  background: var(--accent);
+  color: var(--button-text);
+  background: var(--button-background);
   box-shadow: var(--shadow);
   font-size: 1.15rem;
   font-weight: 700;
@@ -77,18 +78,38 @@ main:has(.home) {
 }
 
 .join-btn:hover {
-  color: var(--accent-contrast);
-  background: var(--accent-hover);
+  color: var(--button-text);
+  background: var(--button-hover);
   box-shadow: var(--shadow-hover);
   transform: translateY(-0.12rem);
 }
 
+.calendar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+@media (max-width: 36rem) {
+  .calendar-actions {
+    width: 100%;
+  }
+}
+
 /* ---------- EVENTS AND CONTACT ---------- */
+
+.calendar-embed {
+  position: relative;
+  height: 21.7rem;
+  overflow: hidden;
+  border-radius: var(--radius-medium);
+}
 
 .calendar {
   height: 24rem;
   margin-top: -2.3rem;
-  clip-path: inset(2.3rem 0 0);
 }
 
 .contact-form {
@@ -110,7 +131,7 @@ main:has(.home) {
 .form-field textarea {
   width: 100%;
   padding: 0.75rem 0.85rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   border-radius: var(--radius-small);
   color: var(--text);
   background: var(--surface);
@@ -133,14 +154,14 @@ main:has(.home) {
   border: 0;
   border-radius: 999px;
   cursor: pointer;
-  color: var(--accent-contrast);
-  background: var(--accent);
+  color: var(--button-text);
+  background: var(--button-background);
   font: inherit;
   font-weight: 700;
 }
 
 .form-submit:hover {
-  background: var(--accent-hover);
+  background: var(--button-hover);
 }
 
 .form-submit:disabled {
@@ -179,21 +200,6 @@ main:has(.home) {
   font-weight: 700;
 }
 
-/* ---------- EXTERNAL LINKS ---------- */
-
-main a[target='_blank']:not(.join-btn):not(.embed-link)::after {
-  width: 0.8em;
-  height: 0.8em;
-  margin-left: 0.25em;
-  display: inline-block;
-  content: '';
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M9 2h5v5h-2V5.4L7.7 9.7 6.3 8.3 10.6 4H9V2ZM3 3h4v2H4v7h7V9h2v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M9 2h5v5h-2V5.4L7.7 9.7 6.3 8.3 10.6 4H9V2ZM3 3h4v2H4v7h7V9h2v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-}
-
 /* ---------- RESOURCES ---------- */
 
 .resource-section {
@@ -202,14 +208,37 @@ main a[target='_blank']:not(.join-btn):not(.embed-link)::after {
 }
 
 .resource-jump-nav {
-  margin-top: 1.5rem;
+  margin-top: 1rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
+  align-items: center;
+  gap: 0.4rem 0.25rem;
 }
 
 .resource-jump-nav a {
-  font-weight: 700;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-medium);
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition);
+}
+
+.resource-jump-nav a:hover {
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+  text-decoration: none;
 }
 
 .resource-section > h2 {
@@ -231,20 +260,38 @@ main .resource-list {
 main .resource-list li {
   padding: 1.1rem 1.2rem;
   border: 1px solid var(--border);
-  border-left: 0.3rem solid var(--accent);
   border-radius: var(--radius-medium);
   background: var(--surface);
-  box-shadow: var(--shadow);
   transition:
     border-color var(--transition),
-    box-shadow var(--transition),
-    transform var(--transition);
+    background-color var(--transition);
 }
 
-main .resource-list li:hover {
+main .resource-list .resource-card--single-link {
+  position: relative;
+}
+
+main .resource-list .resource-card--single-link:hover,
+main .resource-list .resource-card--single-link:focus-within {
   border-color: var(--accent);
-  box-shadow: var(--shadow-hover);
-  transform: translateY(-0.12rem);
+  background: var(--surface-subtle);
+}
+
+.resource-card--single-link .resource-card-links a::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius-medium);
+  content: '';
+}
+
+.resource-card--single-link:has(.resource-card-links a:focus-visible) {
+  outline: 0.2rem solid var(--focus);
+  outline-offset: 0.2rem;
+}
+
+.resource-card--single-link .resource-card-links a:focus-visible {
+  outline: none;
 }
 
 .resource-list a {
@@ -260,6 +307,7 @@ main .resource-list li:hover {
 
 .resource-card-text {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .resource-audience {
@@ -415,4 +463,490 @@ main .resource-list li:hover {
 .resource-list p {
   margin: 0.4rem 0 0;
   color: var(--text-muted);
+}
+
+/* ---------- LIBRARY GUIDES ---------- */
+.resource-source-logo--library {
+  padding: 0.1rem;
+  background: transparent;
+  color: var(--accent);
+}
+
+.resource-card-title {
+  color: var(--heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.resource-coming-soon {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* The native guide text is an easy-to-scan set of paired recommendations. */
+main .guide-tips {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  gap: 1rem;
+  list-style: none;
+}
+
+.guide-tips li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.guide-tip-index {
+  display: inline-grid;
+  place-items: center;
+  justify-self: start;
+  min-width: 2.6rem;
+  min-height: 2.6rem;
+  padding: 0.15rem 0.5rem;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.guide-tips p {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-small);
+  background: color-mix(in srgb, var(--surface) 88%, var(--brand-green));
+}
+
+.guide-tips p:last-of-type {
+  background: color-mix(in srgb, var(--surface) 88%, var(--brand-coral));
+}
+
+.guide-tips p strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--heading);
+}
+
+@media (min-width: 44rem) {
+  .guide-tips li {
+    grid-template-columns: auto repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+
+  .guide-tip-index {
+    align-self: start;
+  }
+}
+
+/* Library content is arranged as a compact, browsable collection. */
+.library-section {
+  margin-top: 2.5rem;
+}
+
+.library-section > h2 {
+  max-width: none;
+  margin-bottom: 0.5rem;
+}
+
+.library-section > p {
+  margin-bottom: 1rem;
+  color: var(--text-muted);
+}
+
+main .library-section .resource-list {
+  margin-top: 0.8rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.8rem;
+}
+
+main .library-section .resource-list li {
+  min-width: 0;
+  padding: 1rem;
+}
+
+.library-section .resource-card-heading {
+  gap: 0.75rem;
+}
+
+.library-section .resource-card-text {
+  flex: 1;
+}
+
+.library-section .resource-source-logo--library {
+  flex-basis: 2rem;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.3rem;
+  border-radius: var(--radius-small);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+.library-section .resource-card-links {
+  gap: 0.25rem;
+}
+
+/* Keep related series together without orphaned cards. */
+.library-series-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.library-series h3 {
+  margin: 0.25rem 0 0.5rem;
+  max-width: none;
+}
+
+.library-section .spotlight-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: var(--radius-small);
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 44rem) {
+  main .library-section .resource-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  main #nd-tech-talks .resource-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #nd-tech-talks .resource-card-heading {
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .library-series-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    row-gap: 0.45rem;
+  }
+
+  .library-series {
+    min-width: 0;
+    display: grid;
+    grid-row: 1 / span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .library-series h3 {
+    margin: 0;
+  }
+
+  main .library-series-grid .resource-list {
+    margin-bottom: 0;
+    grid-auto-rows: 1fr;
+  }
+}
+
+main .library-series-grid .resource-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Wider spotlight cards avoid skinny columns and excessive line wrapping. */
+#top-talent-spotlights .spotlight-art {
+  width: min(100%, 13rem);
+  margin-inline: auto;
+}
+
+#top-talent-spotlights .resource-card-speaker {
+  margin-top: 0.3rem;
+}
+
+@media (min-width: 30rem) {
+  main #top-talent-spotlights .resource-list > li {
+    display: grid;
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+    align-items: start;
+    gap: 0.85rem;
+  }
+
+  #top-talent-spotlights .spotlight-art {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+/* Differentiate the guide series using the same brand palette. */
+#professional-playbooks .library-series:first-child .resource-source-logo--library {
+  background: var(--brand-gold);
+  color: var(--brand-black);
+}
+
+#professional-playbooks .library-series:last-child .resource-source-logo--library {
+  background: var(--brand-orchid);
+  color: var(--brand-black);
+}
+
+/* The card supplies the visual link affordance; retain underlines for multi-link cards. */
+.resource-card-links a {
+  overflow-wrap: anywhere;
+}
+
+.resource-card--single-link .resource-card-links a {
+  text-decoration: none;
+}
+
+/* Keep the published 16:9 talk artwork aligned across all three cards. */
+.library-section .talk-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  border-radius: var(--radius-small);
+  margin-bottom: 0.75rem;
+}
+
+/* The published cover remains unchanged. Only the portrait circle is overlaid
+   in grayscale, with the original cyan border and nameplate kept in color. */
+.spotlight-art {
+  --portrait-y: 35.2%;
+  --portrait-plate-half: 18.7%;
+  position: relative;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  border-radius: var(--radius-small);
+}
+.library-section .spotlight-art .spotlight-cover {
+  margin-bottom: 0;
+}
+.spotlight-portrait-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    calc(50% + var(--portrait-plate-half)) 100%,
+    calc(50% + var(--portrait-plate-half)) 52.7%,
+    calc(50% - var(--portrait-plate-half)) 52.7%,
+    calc(50% - var(--portrait-plate-half)) 100%,
+    0 100%
+  );
+}
+.spotlight-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1);
+  clip-path: circle(var(--portrait-radius, 25.25%) at var(--portrait-x, 50%) var(--portrait-y));
+}
+.spotlight-art[data-portrait='amadaya-michael'],
+.spotlight-art[data-portrait='amand-milette'],
+.spotlight-art[data-portrait='matt-duell'] {
+  --portrait-y: 34.375%;
+}
+.spotlight-art[data-portrait='amand-milette'] {
+  --portrait-plate-half: 16.7%;
+}
+.spotlight-art[data-portrait='aurora-sanderson'] {
+  --portrait-plate-half: 21.1%;
+}
+.spotlight-art[data-portrait='david-raynor'] {
+  --portrait-plate-half: 15.4%;
+}
+.spotlight-art[data-portrait='matt-duell'] {
+  --portrait-plate-half: 13.4%;
+}
+.spotlight-art[data-portrait='mina-raver'] {
+  --portrait-plate-half: 14%;
+}
+.spotlight-art[data-portrait='sarah-minor'] {
+  --portrait-y: 34.7%;
+  --portrait-x: 50.2%;
+  --portrait-radius: 25.6%;
+  --portrait-plate-half: 15.1%;
+}
+
+/* Text-free topic illustrations complement the native guide titles. */
+.library-section .guide-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 7;
+  object-fit: contain;
+  border-radius: var(--radius-small);
+  margin-bottom: 0.75rem;
+}
+
+.resource-card-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.65rem;
+}
+
+/* Compact attribution links retain the site's card treatment. */
+main .attribution-cards {
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  list-style: none;
+}
+
+.attribution-cards li {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+}
+
+.attribution-cards a {
+  min-height: 2.75rem;
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-medium);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.attribution-cards a:hover {
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+}
+
+.attribution-detail {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 44rem) {
+  main .attribution-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.guide-title {
+  max-width: none;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.guide-title span {
+  display: block;
+}
+
+.guide-text-section {
+  margin-top: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+main .stack-command-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.stack-command-cards li {
+  min-width: 0;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.stack-command-cards code {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-small);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brand-black);
+  background: var(--brand-cyan);
+}
+
+.stack-command-cards li:nth-child(2) code {
+  background: var(--brand-orchid);
+}
+
+.stack-command-cards li:nth-child(3) code {
+  background: var(--brand-gold);
+}
+
+.stack-command-cards p {
+  margin: 0.6rem 0 0;
+}
+
+@media (min-width: 44rem) {
+  main .stack-command-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+#event-guide {
+  margin-top: 1.25rem;
+}
+
+/* External directories share the Library's compact, balanced card rhythm. */
+.directory-section > h2 {
+  max-width: none;
+}
+
+main .directory-section .resource-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+main .directory-section .resource-list > li {
+  min-width: 0;
+  padding: 0.85rem 1rem;
+}
+
+.directory-section .resource-card-heading {
+  gap: 0.65rem;
+}
+
+.directory-section .resource-card-text {
+  flex: 1;
+}
+
+.directory-section .resource-source-logo {
+  flex: 0 0 2.65rem;
+  width: 2.65rem;
+  height: 2.65rem;
+  background: #fff;
+  padding: 0.25rem;
+  border-radius: var(--radius-small);
+  object-fit: contain;
+}
+
+.directory-section .resource-source {
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+@media (min-width: 44rem) {
+  main .directory-section .resource-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

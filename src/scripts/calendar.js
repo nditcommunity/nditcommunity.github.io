@@ -44,6 +44,7 @@ calendar?.addEventListener('error', () => {
 });
 
 if (calendar) {
+  calendarStatus.classList.remove('hidden');
   if (!navigator.onLine) {
     showCalendarError('You appear to be offline. The calendar will retry when you reconnect.');
   } else {

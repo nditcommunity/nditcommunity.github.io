@@ -18,28 +18,26 @@
     min-width: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
   }
 
   .site-nav li {
     min-width: 0;
+    display: flex;
+    align-items: stretch;
   }
 
   .nav-item {
     width: 100%;
     padding-inline: 0.1rem;
     font-size: 0.9rem;
+    overflow-wrap: anywhere;
+    text-align: center;
   }
 
   .theme-toggle {
     width: 2.75rem;
     justify-self: center;
-    border-color: transparent;
-    background: transparent;
-  }
-
-  .theme-toggle:hover {
-    border-color: transparent;
-    background: transparent;
   }
 
   .nav-secondary li:last-child {
@@ -87,6 +85,12 @@
   }
 }
 
+@media (max-width: 22rem) {
+  .brand {
+    font-size: clamp(1.45rem, 7.3vw, 1.8rem);
+  }
+}
+
 /* Keep the Join page compact on short desktop viewports without clipping. */
 @media (min-width: 44.01rem) and (max-height: 48rem) {
   main:has(.home) {
@@ -111,5 +115,20 @@
 
   .nav-item {
     font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 44.01rem) and (max-height: 36rem) {
+  main:has(.home) {
+    padding-block: 0.5rem;
+  }
+
+  .home {
+    padding-block: 0.5rem;
+  }
+
+  .tagline {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
   }
 }

@@ -9,6 +9,14 @@
   --font-stack:
     'Atkinson Hyperlegible', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial,
     sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  /* Canva photo colors from the ND in Tech infinity mark, plus its green. */
+  --brand-black: #010000;
+  --brand-white: #ffffff;
+  --brand-cyan: #32adc7;
+  --brand-gold: #e0b645;
+  --brand-orchid: #bc69aa;
+  --brand-coral: #ef7c74;
+  --brand-green: #9ec364;
   --content-width: 46rem;
   --radius-small: 0.5rem;
   --radius-medium: 0.9rem;
@@ -26,48 +34,58 @@ html.dark-mode {
 
 body.light-mode,
 html.light-mode body {
-  --background: #f7f5fa;
-  --surface: #ffffff;
-  --surface-subtle: #efebf4;
-  --embed-background: #ffffff;
-  --text: #211c26;
-  --text-muted: #514959;
-  --heading: #29143d;
-  --link: #54217d;
-  --link-hover: #35124f;
-  --accent: #5b287f;
-  --accent-hover: #431960;
-  --accent-contrast: #ffffff;
-  --border: #d8cfe1;
-  --focus: #006b61;
-  --header-start: #e8dff1;
-  --header-end: #d6e9e6;
-  --footer-start: #ded2e9;
-  --footer-end: #c9e1dd;
-  --shadow: 0 0.45rem 1.5rem rgba(46, 25, 61, 0.1);
-  --shadow-hover: 0 0.7rem 1.8rem rgba(46, 25, 61, 0.16);
+  --background: #f8faf9;
+  --surface: var(--brand-white);
+  --surface-subtle: #e8f4f6;
+  --embed-background: var(--brand-white);
+  --text: #202526;
+  --text-muted: #465153;
+  --heading: var(--brand-black);
+  --link: #075766;
+  --link-hover: #013b46;
+  --accent: #075766;
+  --accent-hover: #034653;
+  --accent-contrast: var(--brand-white);
+  --button-background: var(--brand-cyan);
+  --button-hover: #80cddd;
+  --button-text: var(--brand-black);
+  --border: #c6d5d4;
+  --control-border: #627676;
+  --focus: #075766;
+  --header-start: #e5f4f5;
+  --header-middle: #f9efdb;
+  --header-end: #f3e6f0;
+  --footer-start: #e5f4f5;
+  --footer-end: #f3e6f0;
+  --shadow: 0 0.45rem 1.5rem rgba(15, 40, 44, 0.08);
+  --shadow-hover: 0 0.7rem 1.8rem rgba(15, 40, 44, 0.14);
 }
 
 body.dark-mode,
 html.dark-mode body {
-  --background: #121016;
-  --surface: #1d1923;
-  --surface-subtle: #28222f;
-  --embed-background: #141414;
-  --text: #f6f2f9;
-  --text-muted: #d1c8d8;
-  --heading: #ffffff;
-  --link: #dfc5fa;
-  --link-hover: #f0e2ff;
-  --accent: #b883df;
-  --accent-hover: #cfa4eb;
-  --accent-contrast: #1b1022;
-  --border: #4d4358;
-  --focus: #6ee7d8;
-  --header-start: #3d2850;
-  --header-end: #174b48;
-  --footer-start: #33223f;
-  --footer-end: #143f3d;
+  --background: #141819;
+  --surface: #202627;
+  --surface-subtle: #283738;
+  --embed-background: #202627;
+  --text: #f2f5f4;
+  --text-muted: #c9d3d2;
+  --heading: var(--brand-white);
+  --link: #8ad7e5;
+  --link-hover: #c7edf4;
+  --accent: var(--brand-cyan);
+  --accent-hover: #80cddd;
+  --accent-contrast: var(--brand-black);
+  --button-background: var(--brand-cyan);
+  --button-hover: #80cddd;
+  --button-text: var(--brand-black);
+  --border: #455859;
+  --control-border: #849b99;
+  --focus: var(--brand-gold);
+  --header-start: #203f46;
+  --header-middle: #383426;
+  --header-end: #3b2c3a;
+  --footer-start: #203f46;
+  --footer-end: #3b2c3a;
   --shadow: 0 0.5rem 1.6rem rgba(0, 0, 0, 0.35);
   --shadow-hover: 0 0.75rem 2rem rgba(0, 0, 0, 0.5);
 }
@@ -108,22 +126,6 @@ html.dark-mode body {
 
 /* ---------- GLOBAL ---------- */
 
-@view-transition {
-  navigation: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-  }
-}
-
 *,
 *::before,
 *::after {
@@ -135,14 +137,8 @@ html {
   scroll-behavior: smooth;
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 280ms;
-  animation-timing-function: ease-in-out;
-}
-
 body {
-  min-width: 20rem;
+  min-width: 0;
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0;
@@ -153,7 +149,11 @@ body {
   line-height: 1.6;
   color: var(--text);
   background:
-    radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 28rem),
+    radial-gradient(
+      circle at 15% 15%,
+      color-mix(in srgb, var(--brand-cyan) 6%, transparent),
+      transparent 28rem
+    ),
     var(--background);
   transition:
     color var(--transition),

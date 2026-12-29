@@ -1,28 +1,87 @@
 ---
 layout: base.liquid
-title: library
-description: Tech talks and practical guides created by the Neurodiversity In Tech community
+title: Library
+description: Tech talks and practical guides created by the Neurodiversity in Tech community
 ---
 
 <h1>Our Library</h1>
-
-<p>Explore resources, perspectives, and stories from the ND In Tech community.</p>
 
 <nav
   class="resource-jump-nav"
   aria-label="Library sections"
 >
+  <a href="#member-handbook">Member Handbook</a>
   {% for section in library %}
   <a href="#{{ section.title | slugify }}">{{ section.title }}</a>
   {% endfor %}
 </nav>
 
+<section
+  class="resource-section library-section"
+  id="member-handbook"
+>
+  <h2>Member Handbook</h2>
+  <ul class="resource-list">
+    <li class="resource-card--single-link">
+      <img
+        class="guide-cover"
+        src="/assets/guides/illustrations/code-of-conduct.svg"
+        alt=""
+        width="640"
+        height="280"
+        loading="lazy"
+      />
+      <div class="resource-card-heading">
+        <div class="resource-card-text">
+          <div class="resource-card-links"><a href="/code-of-conduct/">Code of Conduct</a></div>
+          <p>Membership expectations, community rules, privacy, and reporting guidelines.</p>
+        </div>
+      </div>
+    </li>
+    <li class="resource-card--single-link">
+      <img
+        class="guide-cover"
+        src="/assets/guides/illustrations/event-guide.svg"
+        alt=""
+        width="640"
+        height="280"
+        loading="lazy"
+      />
+      <div class="resource-card-heading">
+        <div class="resource-card-text">
+          <div class="resource-card-links"><a href="/event-guide/">Event Guide</a></div>
+          <p>What to expect at our events, including participation, privacy, and accessibility.</p>
+        </div>
+      </div>
+    </li>
+  </ul>
+</section>
+
 {% for section in library %}
 <section
-  class="resource-section"
+  class="resource-section library-section"
   id="{{ section.title | slugify }}"
 >
   <h2>{{ section.title }}</h2>
-  {% assign list_items = section.items %} {% include 'resource-list' %}
+  {% if section.title == "Professional Playbooks" %}
+  <p>Practical advice for neurodivergent workers and inclusive employers.</p>
+  <div class="library-series-grid">
+    <section
+      class="library-series"
+      aria-labelledby="job-hunt-playbook"
+    >
+      <h3 id="job-hunt-playbook">ND Job Hunt Playbook</h3>
+      {% assign list_items = section.items | where: "audience", "For workers" %} {% include 'resource-list' %}
+    </section>
+    <section
+      class="library-series"
+      aria-labelledby="inclusive-practices"
+    >
+      <h3 id="inclusive-practices">Inclusive Practices Playbook</h3>
+      {% assign list_items = section.items | where: "audience", "For employers" %} {% include 'resource-list'
+      %}
+    </section>
+  </div>
+  {% else %} {% assign list_items = section.items %} {% include 'resource-list' %} {% endif %}
 </section>
 {% endfor %}
