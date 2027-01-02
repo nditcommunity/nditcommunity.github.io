@@ -136,6 +136,10 @@ site ID and `CONTEXT=production` match. The check is post-deploy and cannot roll
 The GitHub workflow remains available for manual production checks; it does not retroactively change past PR
 results. The site-managed header policy lives in [`src/_headers`](src/_headers).
 
+Netlify is the only publishing platform. Keep the repository's GitHub Pages source set to GitHub Actions
+without configuring a Pages deployment workflow. Branch-based GitHub Pages publishing uses Jekyll, which
+cannot build this site's Eleventy templates.
+
 ## Contributing
 
 Contributions are welcome; open-source experience and a neurodivergent identity are not required. See
