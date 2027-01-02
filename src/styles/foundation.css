@@ -63,29 +63,29 @@ html.light-mode body {
 
 body.dark-mode,
 html.dark-mode body {
-  --background: #141819;
-  --surface: #202627;
-  --surface-subtle: #283738;
-  --embed-background: #202627;
-  --text: #f2f5f4;
-  --text-muted: #c9d3d2;
+  --background: var(--brand-black);
+  --surface: #111111;
+  --surface-subtle: color-mix(in srgb, var(--brand-cyan) 24%, var(--brand-black));
+  --embed-background: var(--surface);
+  --text: #f2f2f2;
+  --text-muted: #cccccc;
   --heading: var(--brand-white);
-  --link: #8ad7e5;
-  --link-hover: #c7edf4;
+  --link: color-mix(in srgb, var(--brand-cyan) 82%, var(--brand-white));
+  --link-hover: color-mix(in srgb, var(--brand-cyan) 45%, var(--brand-white));
   --accent: var(--brand-cyan);
   --accent-hover: #80cddd;
   --accent-contrast: var(--brand-black);
   --button-background: var(--brand-cyan);
   --button-hover: #80cddd;
   --button-text: var(--brand-black);
-  --border: #455859;
-  --control-border: #849b99;
+  --border: #515151;
+  --control-border: #a0a0a0;
   --focus: var(--brand-gold);
-  --header-start: #203f46;
-  --header-middle: #383426;
-  --header-end: #3b2c3a;
-  --footer-start: #203f46;
-  --footer-end: #3b2c3a;
+  --header-start: color-mix(in srgb, var(--brand-cyan) 50%, var(--brand-black));
+  --header-middle: var(--brand-black);
+  --header-end: color-mix(in srgb, var(--brand-orchid) 50%, var(--brand-black));
+  --footer-start: var(--header-start);
+  --footer-end: var(--header-end);
   --shadow: 0 0.5rem 1.6rem rgba(0, 0, 0, 0.35);
   --shadow-hover: 0 0.75rem 2rem rgba(0, 0, 0, 0.5);
 }
@@ -158,6 +158,11 @@ body {
   transition:
     color var(--transition),
     background-color var(--transition);
+}
+
+body.dark-mode,
+html.dark-mode body {
+  background: var(--background);
 }
 
 h1,

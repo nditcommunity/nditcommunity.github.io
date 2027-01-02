@@ -1,3 +1,7 @@
+{% assign library_context = false %}
+{% if page.url == '/library/' or page.url == '/library/talent-spotlights/' %}
+  {% assign library_context = true %}
+{% endif %}
 <ul class='resource-list'>
   {% for item in list_items %}
     <li
@@ -80,13 +84,13 @@
         {% assign source_label = 'ND in Tech' %}
         {% assign source_logo = '/assets/logos/nd-in-tech.svg' %}
       {% endif %}
-      {% if page.url == '/library/' %}
+      {% if library_context %}
         {% assign source_label = 'Neurodiversity in Tech' %}
         {% unless source_kind == 'youtube' or source_kind == 'linkedin' %}
           {% assign source_logo = '/icon.svg' %}
         {% endunless %}
       {% endif %}
-      {% if page.url == '/library/' and item.guide_cover %}
+      {% if library_context and item.guide_cover %}
         <img
           class='guide-cover'
           src='{{ item.guide_cover }}'
@@ -96,7 +100,7 @@
           loading='lazy'
         >
       {% endif %}
-      {% if page.url == '/library/' and item.image_width and item.image %}
+      {% if library_context and item.image_width and item.image %}
         <img
           class='talk-cover'
           src='{{ item.image }}'
@@ -106,10 +110,10 @@
           loading='lazy'
         >
       {% endif %}
-      {% if page.url == '/library/' and item.spotlight_role and item.image %}
+      {% if library_context and item.spotlight_role and item.image %}
         <div
           class='spotlight-art'
-          data-portrait='{{ item.image | split: "/" | last | split: "." | first }}'
+          data-portrait='{{ item.image | split: '/' | last | split: '.' | first }}'
         >
           <img
             class='spotlight-cover'
@@ -135,7 +139,7 @@
         </div>
       {% endif %}
       <div class='resource-card-heading'>
-        {% if page.url == '/library/' %}
+        {% if library_context %}
           {% assign icon_kind = 'guide' %}
           {% if item.spotlight_role %}
             {% assign icon_kind = 'spotlight' %}
@@ -184,13 +188,13 @@
           </span>
         {% endif %}
         <div class='resource-card-text'>
-          {% if item.audience and page.url != '/library/' -%}
+          {% if item.audience and library_context == false -%}
             <span class='resource-audience'>{{ item.audience }}</span>
           {%- endif %}
           {% unless source_label == item.title
             or source_label == 'YouTube'
             or source_label == 'LinkedIn'
-            or page.url == '/library/'
+            or library_context
             or item.url contains 'disabilityin.org'
             or item.url contains 'bjien.be'
             or item.url contains 'jobsforhumanity.com'
