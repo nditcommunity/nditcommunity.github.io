@@ -109,7 +109,7 @@
       {% if page.url == '/library/' and item.spotlight_role and item.image %}
         <div
           class='spotlight-art'
-          data-portrait='{{ item.image | split: "/" | last | split: "." | first }}'
+          data-portrait='{{ item.image | split: '/' | last | split: '.' | first }}'
         >
           <img
             class='spotlight-cover'
