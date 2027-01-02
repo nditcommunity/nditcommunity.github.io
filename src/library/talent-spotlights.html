@@ -1,0 +1,17 @@
+---
+layout: base.liquid
+title: Top Talent Spotlights
+description: Meet the neurodivergent professionals featured in our community's Top Talent Spotlights.
+---
+
+<h1>Top Talent Spotlights</h1>
+<p><a href="/library/#top-talent-spotlights">Back to Library</a></p>
+
+<section
+  class="resource-section library-section"
+  id="top-talent-spotlights"
+  aria-label="Talent spotlight profiles"
+>
+  {% assign spotlight_section = library | where: "title", "Top Talent Spotlights" | first %} {% assign
+  list_items = spotlight_section.items %} {% include 'resource-list' %}
+</section>

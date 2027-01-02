@@ -11,6 +11,7 @@ const pages = [
   ['/library/interviewing/', 'ND Job Hunt Playbook: Interviewing'],
   ['/library/inclusive-work-culture/', 'Inclusive Work Culture'],
   ['/library/inclusive-hiring/', 'Inclusive Hiring in Tech'],
+  ['/library/talent-spotlights/', 'Top Talent Spotlights'],
   ['/media/', 'Media'],
   ['/contact/', 'Contact Us'],
   ['/code-of-conduct/', 'Code of Conduct'],
@@ -76,6 +77,41 @@ test.describe('navigation and responsive layout', () => {
       'Presentations',
       'Top Talent Spotlights',
     ]);
+  });
+
+  test('Library links to a dedicated responsive Top Talent Spotlights directory', async ({ page }) => {
+    await page.goto('/library/#top-talent-spotlights');
+    const entry = page.locator('#top-talent-spotlights .resource-list > li');
+    await expect(entry).toHaveCount(1);
+    await expect(page.locator('.spotlight-art')).toHaveCount(0);
+    const link = entry.getByRole('link', { name: 'View all Top Talent Spotlights' });
+    await link.focus();
+    await expect(link).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/library\/talent-spotlights\/$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Top Talent Spotlights' })).toBeVisible();
+    const cards = page.locator('#top-talent-spotlights .resource-list > li');
+    await expect(cards).toHaveCount(8);
+    await expect(cards.first().getByRole('link', { name: 'David Raynor' })).toHaveAttribute(
+      'rel',
+      'noopener noreferrer',
+    );
+    await expect(cards.last().getByRole('link', { name: 'Matt Duell' })).toHaveAttribute('target', '_blank');
+    await expect(page.locator('.spotlight-portrait').first()).toHaveCSS('filter', 'grayscale(1)');
+
+    for (const [width, columns] of [
+      [1280, 2],
+      [390, 1],
+    ]) {
+      await page.setViewportSize({ width, height: 844 });
+      const list = page.locator('#top-talent-spotlights .resource-list');
+      expect(await list.evaluate((el) => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(
+        columns,
+      );
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+    await page.getByRole('link', { name: 'Back to Library' }).click();
+    await expect(page).toHaveURL(/\/library\/#top-talent-spotlights$/);
   });
 
   test('short desktop screens compact the Join body without changing the page shell', async ({ page }) => {
