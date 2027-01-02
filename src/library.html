@@ -82,6 +82,20 @@ description: Tech talks and practical guides created by the Neurodiversity in Te
       %}
     </section>
   </div>
+  {% elsif section.title == "Top Talent Spotlights" %}
+  <ul class="resource-list spotlight-entry">
+    <li class="resource-card--single-link">
+      <div class="resource-card-heading">
+        {% assign icon_kind = 'spotlight' %} {% include 'library-icon' %}
+        <div class="resource-card-text">
+          <div class="resource-card-links">
+            <a href="/library/talent-spotlights/">View all Top Talent Spotlights</a>
+          </div>
+          <p>Meet neurodivergent professionals featured by our community.</p>
+        </div>
+      </div>
+    </li>
+  </ul>
   {% else %} {% assign list_items = section.items %} {% include 'resource-list' %} {% endif %}
 </section>
 {% endfor %}

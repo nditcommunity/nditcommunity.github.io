@@ -198,6 +198,7 @@ test('browser tab titles preserve title case and acronyms across all pages', () 
     'library/interviewing/index.html': 'ND Job Hunt Playbook: Interviewing | Neurodiversity in Tech',
     'library/inclusive-work-culture/index.html': 'Inclusive Work Culture | Neurodiversity in Tech',
     'library/inclusive-hiring/index.html': 'Inclusive Hiring in Tech | Neurodiversity in Tech',
+    'library/talent-spotlights/index.html': 'Top Talent Spotlights | Neurodiversity in Tech',
     'resources/index.html': 'External Resources | Neurodiversity in Tech',
     'media/index.html': 'Media | Neurodiversity in Tech',
   };
@@ -691,22 +692,50 @@ test('Library omits source labels on each card', () => {
   }
   assert.doesNotMatch(library, /class=["']resource-audience["']>For (workers|employers)/);
   assert.match(library, /Inclusive Practices Playbook<\/h3>/);
-  assert.equal((library.match(/class='resource-source-logo/g) ?? []).length, 0);
+  assert.equal((library.match(/class='resource-source-logo/g) ?? []).length, 1);
+  assert.match(library, /class='resource-source-logo resource-source-logo--library'/);
   assert.equal((library.match(/class=["']guide-cover["']/g) ?? []).length, 6);
   for (const illustration of ['code-of-conduct', 'event-guide']) {
     assert.ok(library.includes(`/assets/guides/illustrations/${illustration}.svg`));
   }
   assert.equal((library.match(/class='resource-source'>/g) ?? []).length, 0);
-  assert.equal((library.match(/class='resource-card-speaker'/g) ?? []).length, 11);
+  assert.equal((library.match(/class='resource-card-speaker'/g) ?? []).length, 3);
   assert.equal((library.match(/class='talk-cover'/g) ?? []).length, 5);
-  assert.equal((library.match(/class='spotlight-cover'/g) ?? []).length, 8);
+  assert.equal((library.match(/class='spotlight-cover'/g) ?? []).length, 0);
   assert.equal((library.match(/class='resource-card-spotlight-date'/g) ?? []).length, 0);
   assert.doesNotMatch(library, /June 2026|May 2026|March 2024|January 2024/);
   assert.match(
     library,
     /My Career Path in Tech[\s\S]*?Mihai Todor[\s\S]*?Freelance Software Engineer[\s\S]*?Mihai shares his career journey/,
   );
-  assert.match(library, /<a[\s\S]*?>\s*Mina Raver\s*<\/a>[\s\S]*?Founder & CEO<\/strong>/);
+  assert.doesNotMatch(library, /Mina Raver|David Raynor/);
+});
+
+test('Top Talent Spotlights live on a dedicated Library page without changing existing profiles', () => {
+  const library = read('_site/library/index.html');
+  const spotlights = read('_site/library/talent-spotlights/index.html');
+  const section = library.match(/id="top-talent-spotlights"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.equal((section.match(/<li\b/g) ?? []).length, 1);
+  assert.match(section, /href="\/library\/talent-spotlights\/"/);
+  assert.match(spotlights, /<h1>Top Talent Spotlights<\/h1>/);
+  assert.match(spotlights, /href="\/library\/#top-talent-spotlights"/);
+  assert.match(spotlights, /href='https:\/\/nd-in-tech\.org\/library\/talent-spotlights\/'/);
+  assert.equal((spotlights.match(/class='spotlight-cover'/g) ?? []).length, 8);
+  assert.equal((spotlights.match(/class='spotlight-portrait'/g) ?? []).length, 8);
+  assert.equal((spotlights.match(/class='resource-card-speaker'/g) ?? []).length, 8);
+  assert.equal((spotlights.match(/class='resource-source'>/g) ?? []).length, 0);
+  assert.doesNotMatch(spotlights, /June 2026|May 2026|March 2024|January 2024/);
+  const data = JSON.parse(read('src/_data/library.json')).find(
+    (item) => item.title === 'Top Talent Spotlights',
+  );
+  for (const item of data.items) {
+    assert.ok(spotlights.includes(item.title), item.title);
+    assert.ok(spotlights.includes(item.url), item.title);
+    assert.ok(spotlights.includes(item.image), item.title);
+    assert.ok(spotlights.includes(item.spotlight_role), item.title);
+    assert.ok(spotlights.includes(item.description), item.title);
+  }
 });
 
 test('mobile navigation groups contain four controls in the requested order', () => {

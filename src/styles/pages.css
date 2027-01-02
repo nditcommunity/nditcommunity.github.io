@@ -691,6 +691,11 @@ main .library-series-grid .resource-list {
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* Keep the single Library entry aligned with other Library cards. */
+main #top-talent-spotlights .spotlight-entry {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* Wider spotlight cards avoid skinny columns and excessive line wrapping. */
 #top-talent-spotlights .spotlight-art {
   width: min(100%, 13rem);
@@ -702,7 +707,7 @@ main .library-series-grid .resource-list {
 }
 
 @media (min-width: 30rem) {
-  main #top-talent-spotlights .resource-list > li {
+  main #top-talent-spotlights .resource-list > li:has(.spotlight-art) {
     display: grid;
     grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
     align-items: start;
