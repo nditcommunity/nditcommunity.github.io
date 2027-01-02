@@ -42,6 +42,16 @@ main:has(.home) {
   background: color-mix(in srgb, var(--brand-cyan) 28%, transparent);
 }
 
+body.dark-mode .home::before,
+html.dark-mode body .home::before {
+  background: color-mix(in srgb, var(--brand-orchid) 70%, transparent);
+}
+
+body.dark-mode .home::after,
+html.dark-mode body .home::after {
+  background: color-mix(in srgb, var(--brand-cyan) 70%, transparent);
+}
+
 .tagline {
   max-width: 22ch;
   margin: 0 auto 2rem;
@@ -538,6 +548,26 @@ main .guide-tips {
   display: block;
   margin-bottom: 0.2rem;
   color: var(--heading);
+}
+
+body.dark-mode .guide-tips p,
+html.dark-mode body .guide-tips p {
+  background: color-mix(in srgb, var(--brand-cyan) 45%, var(--brand-black));
+}
+
+body.dark-mode .guide-tips p:last-of-type,
+html.dark-mode body .guide-tips p:last-of-type {
+  background: color-mix(in srgb, var(--brand-orchid) 48%, var(--brand-black));
+}
+
+body.dark-mode .guide-tips p strong,
+html.dark-mode body .guide-tips p strong {
+  color: color-mix(in srgb, var(--brand-cyan) 60%, var(--brand-white));
+}
+
+body.dark-mode .guide-tips p:last-of-type strong,
+html.dark-mode body .guide-tips p:last-of-type strong {
+  color: color-mix(in srgb, var(--brand-orchid) 60%, var(--brand-white));
 }
 
 @media (min-width: 44rem) {
