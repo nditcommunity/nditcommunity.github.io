@@ -34,9 +34,9 @@
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.1",
-    "@shopify/prettier-plugin-liquid": "^1.11.6",
-    "prettier": "^3.10.1"
+    "@playwright/test": "^1.66.1",
+    "@shopify/prettier-plugin-liquid": "^1.11.9",
+    "prettier": "^3.10.3"
   },
   "overrides": {
     "@11ty/recursive-copy": "^5.2.0",
